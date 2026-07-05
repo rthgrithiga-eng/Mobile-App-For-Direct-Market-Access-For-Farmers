@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            text-align:center;
+            background:#f5fff5;
+        }
+
+        table{
+            margin:auto;
+            border-collapse:collapse;
+            width:80%;
+        }
+
+        th,td{
+            border:1px solid black;
+            padding:10px;
+        }
+
+        th{
+            background:green;
+            color:white;
+        }
+
+        a{
+            text-decoration:none;
+            background:green;
+            color:white;
+            padding:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Order History</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Buyer</th>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Total Price</th>
+</tr>
+
+<tr th:each="order : ${orders}">
+    <td th:text="${order.id}"></td>
+    <td th:text="${order.buyerName}"></td>
+    <td th:text="${order.productName}"></td>
+    <td th:text="${order.quantity}"></td>
+    <td th:text="${order.totalPrice}"></td>
+</tr>
+
+</table>
+
+<br><br>
+
+<a href="/buyer-dashboard">Back</a>
+
+</body>
+</html>

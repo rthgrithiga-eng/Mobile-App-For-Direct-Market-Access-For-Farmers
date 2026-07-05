@@ -1,0 +1,142 @@
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Feedback</title>
+</head>
+<body>
+
+<h2>⭐ Product Feedback</h2>
+
+<form th:action="@{/feedback}" th:object="${feedback}" method="post">
+
+Buyer Name<br>
+<input type="text" th:field="*{buyerName}" required><br><br>
+
+Product Name<br>
+<input type="text" th:field="*{productName}" required><br><br>
+
+Rating (1-5)<br>
+<input type="number" min="1" max="5" th:field="*{rating}" required><br><br>
+
+Comments<br>
+<textarea th:field="*{comments}"></textarea><br><br>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Product Feedback</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#4CAF50,#C8E6C9);
+}
+
+.container{
+    width:450px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#2E7D32;
+}
+
+label{
+    font-weight:bold;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    margin-bottom:18px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2E7D32;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1B5E20;
+}
+
+.back{
+    text-align:center;
+    margin-top:20px;
+}
+
+.back a{
+    color:#2E7D32;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⭐ Product Feedback</h2>
+
+<form th:action="@{/feedback}" th:object="${feedback}" method="post">
+
+<label>Buyer Name</label>
+<input type="text" th:field="*{buyerName}" required>
+
+<label>Product Name</label>
+<input type="text" th:field="*{productName}" required>
+
+<label>Rating</label>
+
+<select th:field="*{rating}">
+<option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+<option value="4">⭐⭐⭐⭐ Very Good</option>
+<option value="3">⭐⭐⭐ Good</option>
+<option value="2">⭐⭐ Fair</option>
+<option value="1">⭐ Poor</option>
+</select>
+
+<label>Comments</label>
+
+<textarea rows="5"
+th:field="*{comments}"
+placeholder="Share your experience..."></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<div class="back">
+<a href="/buyer-dashboard">🏠 Back to Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Farmer Registration</title>
+</head>
+<body>
+
+<h2>Farmer Registration</h2>
+
+<form th:action="@{/register}" th:object="${farmer}" method="post">
+
+    Name:<br>
+    <input type="text" th:field="*{name}" required><br><br>
+
+    Phone:<br>
+    <input type="text" th:field="*{phone}" required><br><br>
+
+    Village:<br>
+    <input type="text" th:field="*{village}" required><br><br>
+
+    Email:<br>
+    <input type="email" th:field="*{email}" required><br><br>
+
+    Password:<br>
+    <input type="password" th:field="*{password}" required><br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Farmer Registration</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color:#f0fff0;
+        }
+
+        .container{
+            width:400px;
+            margin:40px auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+            color:green;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:green;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        a{
+            text-decoration:none;
+            color:green;
+        }
+
+        .home{
+            text-align:center;
+            margin-top:15px;
+        }
+        body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url('/farms.jpeg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+.overlay{
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+}
+    </style>
+
+</head>
+<body>
+<div class="overlay">
+
+<div class="container">
+
+    <h2>👨‍🌾 Farmer Registration</h2>
+
+    <form th:action="@{/register}" th:object="${farmer}" method="post">
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Phone Number</label>
+        <input type="text" th:field="*{phone}" required>
+
+        <label>Village</label>
+        <input type="text" th:field="*{village}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" required>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div class="home">
+        <a href="/">🏠 Back to Home</a>
+    </div>
+    </div>
+
+</div>
+
+</body>
+</html>
